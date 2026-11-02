@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Game Studio - GameVault</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <div class="container">
+        <h1 style="font-size: 2rem; margin-bottom: 0.3rem;">Game Studio Dashboard</h1>
+        <p style="color: var(--text-secondary); margin-bottom: 2rem;">Manage your game assets and collections</p>
+
+        <div class="dashboard-stats">
+            <div class="stat-card">
+                <div class="stat-icon purple">📦</div>
+                <div class="stat-info">
+                    <p>Total Collections</p>
+                    <div class="stat-value">8</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon blue">👥</div>
+                <div class="stat-info">
+                    <p>Total Items</p>
+                    <div class="stat-value">12.5K</div>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">📈</div>
+                <div class="stat-info">
+                    <p>Active Listings</p>
+                    <div class="stat-value">2.3K</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <div class="dashboard-card">
+                <h3>Mint New Asset</h3>
+                <div class="mint-layout">
+                    <div class="upload-area">
+                        <div class="upload-icon">☁️</div>
+                        <p>Drag & drop your image<br>or browse files</p>
+                    </div>
+                    <div>
+                        <div class="form-group">
+                            <label>Asset Name</label>
+                            <input type="text" class="form-control" placeholder="Enter asset name">
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea class="form-control" rows="3" placeholder="Enter description"></textarea>
+                        </div>
+                        <button class="btn btn-primary btn-full">Mint Asset</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dashboard-card">
+                <h3>Your Collections</h3>
+                <div class="collection-list-item">
+                    <div class="collection-list-info">
+                        <div class="collection-thumb">⚔️</div>
+                        <div>
+                            <h4>Fantasy Weapons</h4>
+                            <p style="color: var(--text-secondary); font-size: 0.85rem;">3.2K Items</p>
+                        </div>
+                    </div>
+                    <span style="color: var(--accent-purple-light);">→</span>
+                </div>
+                <div class="collection-list-item">
+                    <div class="collection-list-info">
+                        <div class="collection-thumb">⛑️</div>
+                        <div>
+                            <h4>Epic Armor</h4>
+                            <p style="color: var(--text-secondary); font-size: 0.85rem;">2.1K Items</p>
+                        </div>
+                    </div>
+                    <span style="color: var(--accent-purple-light);">→</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="footer"></div>
+
+    <div class="modal" id="walletModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Connect Your Wallet</h2>
+                <button class="close-btn" onclick="closeWalletModal()">×</button>
+            </div>
+            <p class="modal-subtitle">Choose a wallet to continue</p>
+            <div class="wallet-options">
+                <div class="wallet-option" onclick="connectWallet('MetaMask')">
+                    <span class="wallet-icon">🦊</span>
+                    <div><h4>MetaMask</h4><p>Browser extension</p></div>
+                </div>
+                <div class="wallet-option" onclick="connectWallet('WalletConnect')">
+                    <span class="wallet-icon">🔗</span>
+                    <div><h4>WalletConnect</h4><p>Mobile wallet</p></div>
+                </div>
+                <div class="wallet-option" onclick="connectWallet('Coinbase')">
+                    <span class="wallet-icon">🔵</span>
+                    <div><h4>Coinbase Wallet</h4><p>Connect Coinbase</p></div>
+                </div>
+                <div class="wallet-option" onclick="connectWallet('Rainbow')">
+                    <span class="wallet-icon">🌈</span>
+                    <div><h4>Rainbow</h4><p>Connect Rainbow</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Activity - GameVault</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <div class="container">
+        <h1 style="font-size: 2rem; margin-bottom: 1.5rem;">Activity</h1>
+
+        <div class="filters">
+            <button class="filter-btn active">All</button>
+            <button class="filter-btn">Sales</button>
+            <button class="filter-btn">Listings</button>
+            <button class="filter-btn">Purchases</button>
+        </div>
+
+        <table class="activity-table">
+            <thead>
+                <tr>
+                    <th>Item</th>
+                    <th>Type</th>
+                    <th>Price</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="item-cell">
+                            <div class="item-cell-icon">⛑️</div>
+                            <span>Phoenix Helm</span>
+                        </div>
+                    </td>
+                    <td><span class="type-badge type-sale">Sale</span></td>
+                    <td>0.72 ETH</td>
+                    <td>Oct 27, 2025 • 14:32</td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="item-cell">
+                            <div class="item-cell-icon">🏹</div>
+                            <span>Crystal Bow</span>
+                        </div>
+                    </td>
+                    <td><span class="type-badge type-purchase">Purchase</span></td>
+                    <td>0.50 ETH</td>
+                    <td>Oct 27, 2025 • 12:18</td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="item-cell">
+                            <div class="item-cell-icon">🦾</div>
+                            <span>Warrior Armor</span>
+                        </div>
+                    </td>
+                    <td><span class="type-badge type-listing">Listing</span></td>
+                    <td>0.60 ETH</td>
+                    <td>Oct 26, 2025 • 19:45</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div id="footer"></div>
+
+    <div class="modal" id="walletModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Connect Your Wallet</h2>
+                <button class="close-btn" onclick="closeWalletModal()">×</button>
+            </div>
+            <p class="modal-subtitle">Choose a wallet to continue</p>
+            <div class="wallet-options">
+                <div class="wallet-option" onclick="connectWallet('MetaMask')">
+                    <span class="wallet-icon">🦊</span>
+                    <div><h4>MetaMask</h4><p>Browser extension</p></div>
+                </div>
+                <div class="wallet-option" onclick="connectWallet('WalletConnect')">
+                    <span class="wallet-icon">🔗</span>
+                    <div><h4>WalletConnect</h4><p>Mobile wallet</p></div>
+                </div>
+                <div class="wallet-option" onclick="connectWallet('Coinbase')">
+                    <span class="wallet-icon">🔵</span>
+                    <div><h4>Coinbase Wallet</h4><p>Connect Coinbase</p></div>
+                </div>
+                <div class="wallet-option" onclick="connectWallet('Rainbow')">
+                    <span class="wallet-icon">🌈</span>
+                    <div><h4>Rainbow</h4><p>Connect Rainbow</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

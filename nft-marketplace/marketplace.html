@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="hy">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marketplace - GameVault</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="header"></div>
+
+    <div class="container">
+        <div class="marketplace-header">
+            <div>
+                <h1 style="font-size: 2rem; margin-bottom: 0.3rem;">Marketplace</h1>
+                <p style="color: var(--text-secondary);">Discover unique game assets</p>
+            </div>
+            <div style="display: flex; gap: 1rem; align-items: center;">
+                <div class="search-box">
+                    <span>🔍</span>
+                    <input type="text" placeholder="Search items...">
+                </div>
+                <select class="sort-select">
+                    <option>Sort By: Lowest Price</option>
+                    <option>Sort By: Highest Price</option>
+                    <option>Sort By: Most Recent</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="marketplace-layout">
+            <aside class="sidebar">
+                <div class="sidebar-section">
+                    <h3>Categories</h3>
+                    <ul class="category-list">
+                        <li class="active">⚔️ Weapons</li>
+                        <li>🛡️ Armor</li>
+                        <li>🏞️ Land</li>
+                        <li>👤 Characters</li>
+                    </ul>
+                </div>
+                <div class="sidebar-section">
+                    <h3>Rarity</h3>
+                    <ul class="rarity-list">
+                        <li><span class="rarity-dot common"></span> Common</li>
+                        <li><span class="rarity-dot rare"></span> Rare</li>
+                        <li><span class="rarity-dot epic"></span> Epic</li>
+                        <li><span class="rarity-dot legendary"></span> Legendary</li>
+                    </ul>
+                </div>
+                <div class="sidebar-section">
+                    <h3>Price Range</h3>
+                    <div class="price-range">
+                        <input type="number" placeholder="Min">
+                        <span>to</span>
+                        <input type="number" placeholder="Max">
+                    </div>
+                </div>
+            </aside>
+
+            <main>
+                <div class="cards-grid">
+                    <div class="card">
+                        <div class="card-image">⚔️<span class="rarity-badge rarity-epic">Epic</span></div>
+                        <div class="card-content">
+                            <h3 class="card-title">Shadow Blade</h3>
+                            <p class="card-subtitle">Epic</p>
+                            <div class="card-price">
+                                <span class="price">0.35 ETH</span>
+                                <button class="btn btn-primary">Buy Now</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-image">🛡️<span class="rarity-badge rarity-legendary">Legendary</span></div>
+                        <div class="card-content">
+                            <h3 class="card-title">Dragon Shield</h3>
+                            <p class="card-subtitle">Legendary</p>
+                            <div class="card-price">
+                                <span class="price">1.20 ETH</span>
+                                <button class="btn btn-primary">Buy Now</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-image">⛑️<span class="rarity-badge rarity-epic">Epic</span></div>
+                        <div class="card-content">
+                            <h3 class="card-title">Phoenix Helm</h3>
+                            <p class="card-subtitle">Epic</p>
+                            <div class="card-price">
+                                <span class="price">0.70 ETH</span>
+                                <button class="btn btn-primary">Buy Now</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-image">🏹<span class="rarity-badge rarity-rare">Rare</span></div>
+                        <div class="card-content">
+                            <h3 class="card-title">Crystal Bow</h3>
+                            <p class="card-subtitle">Rare</p>
+                            <div class="card-price">
+                                <span class="price">0.50 ETH</span>
+                                <button class="btn btn-primary">Buy Now</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-image">🦾<span class="rarity-badge rarity-rare">Rare</span></div>
+                        <div class="card-content">
+                            <h3 class="card-title">Warrior Armor</h3>
+                            <p class="card-subtitle">Rare</p>
+                            <div class="card-price">
+                                <span class="price">0.60 ETH</span>
+                                <button class="btn btn-primary">Buy Now</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <div class="card-image">🪓<span class="rarity-badge rarity-legendary">Legendary</span></div>
+                        <div class="card-content">
+                            <h3 class="card-title">Golden Axe</h3>
+                            <p class="card-subtitle">Legendary</p>
+                            <div class="card-price">
+                                <span class="price">1.50 ETH</span>
+                                <button class="btn btn-primary">Buy Now</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div id="footer"></div>
+
+    <div class="modal" id="walletModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Connect Your Wallet</h2>
+                <button class="close-btn" onclick="closeWalletModal()">×</button>
+            </div>
+            <p class="modal-subtitle">Choose a wallet to continue</p>
+            <div class="wallet-options">
+                <div class="wallet-option" onclick="connectWallet('MetaMask')">
+                    <span class="wallet-icon">🦊</span>
+                    <div><h4>MetaMask</h4><p>Browser extension</p></div>
+                </div>
+                <div class="wallet-option" onclick="connectWallet('WalletConnect')">
+                    <span class="wallet-icon">🔗</span>
+                    <div><h4>WalletConnect</h4><p>Mobile wallet</p></div>
+                </div>
+                <div class="wallet-option" onclick="connectWallet('Coinbase')">
+                    <span class="wallet-icon">🔵</span>
+                    <div><h4>Coinbase Wallet</h4><p>Connect Coinbase</p></div>
+                </div>
+                <div class="wallet-option" onclick="connectWallet('Rainbow')">
+                    <span class="wallet-icon">🌈</span>
+                    <div><h4>Rainbow</h4><p>Connect Rainbow</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

@@ -1,411 +1,84 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="hy">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>GameVault | NFT Marketplace</title>
-
-    <link rel="stylesheet" href="style.css">
+    <title>GameVault - NFT Game Assets Marketplace</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
+    <div id="header"></div>
 
-    <!-- NAVBAR -->
-    <header class="navbar">
-
-        <div class="logo">
-            GAME<span>VAULT</span>
+    <div class="container">
+        <div class="hero">
+            <h1>Trade Your<br>Game <span>Assets</span></h1>
+            <p>Buy, sell and collect in-game assets as NFTs in a decentralized marketplace.</p>
+            <div class="hero-buttons">
+                <a href="marketplace.html" class="btn btn-primary">Explore Marketplace →</a>
+                <button class="btn btn-outline">View Collections</button>
+            </div>
+            <div class="hero-decoration">⚔️</div>
         </div>
 
-        <nav class="nav-links">
-            <a href="#" class="active">Marketplace</a>
-            <a href="#">Inventory</a>
-            <a href="#">Studio</a>
-        </nav>
-
-        <button class="wallet-btn" id="connectWallet">
-            Connect Wallet
-        </button>
-
-    </header>
-
-
-    <!-- HERO SECTION -->
-    <section class="hero">
-
-        <div class="hero-content">
-
-            <p class="small-title">
-                WEB3 GAMING MARKETPLACE
-            </p>
-
-            <h1>
-                OWN YOUR
-                <span>GAME ASSETS</span>
-            </h1>
-
-            <p class="hero-text">
-                Buy, sell and trade unique in-game assets
-                powered by blockchain technology.
-            </p>
-
-            <button class="explore-btn">
-                Explore Marketplace
-            </button>
-
+        <div class="section-header">
+            <h2>Trending Collections</h2>
+            <a href="#" class="view-all">View All →</a>
         </div>
-
-    </section>
-
-
-    <!-- MARKETPLACE -->
-    <main class="marketplace">
-
-        <div class="marketplace-header">
-
-            <div>
-                <p class="small-title">
-                    MARKETPLACE
-                </p>
-
-                <h2>
-                    Explore Game Assets
-                </h2>
+        <div class="collections-grid">
+            <div class="collection-card">
+                <div class="collection-image">⚔️</div>
+                <div class="collection-info">
+                    <div class="collection-name">Legendary Weapons <span class="verified-badge">✓</span></div>
+                    <div class="collection-floor">Floor Price: 0.45 ETH</div>
+                </div>
             </div>
-
-            <div class="search-box">
-
-                <input
-                    type="text"
-                    id="searchInput"
-                    placeholder="Search assets..."
-                >
-
+            <div class="collection-card">
+                <div class="collection-image">⛑️</div>
+                <div class="collection-info">
+                    <div class="collection-name">Epic Armor <span class="verified-badge">✓</span></div>
+                    <div class="collection-floor">Floor Price: 0.32 ETH</div>
+                </div>
             </div>
-
+            <div class="collection-card">
+                <div class="collection-image">🏰</div>
+                <div class="collection-info">
+                    <div class="collection-name">Mystic Lands <span class="verified-badge">✓</span></div>
+                    <div class="collection-floor">Floor Price: 0.28 ETH</div>
+                </div>
+            </div>
         </div>
-
-
-        <!-- CATEGORIES -->
-        <div class="categories">
-
-            <button class="category active">
-                All
-            </button>
-
-            <button class="category">
-                Weapons
-            </button>
-
-            <button class="category">
-                Armor
-            </button>
-
-            <button class="category">
-                Land
-            </button>
-
-            <button class="category">
-                Characters
-            </button>
-
-        </div>
-
-
-        <!-- NFT CARDS -->
-        <div class="nft-grid">
-
-
-            <!-- EPIC SWORD -->
-            <div class="nft-card">
-
-                <div class="nft-image sword">
-                    ⚔️
-                </div>
-
-                <div class="nft-info">
-
-                    <div class="title-row">
-
-                        <h3>Epic Sword</h3>
-
-                        <span class="rarity epic">
-                            Epic
-                        </span>
-
-                    </div>
-
-
-                    <div class="stats">
-
-                        <div>
-                            <span>Damage</span>
-                            <strong>95</strong>
-                        </div>
-
-                        <div>
-                            <span>Defense</span>
-                            <strong>40</strong>
-                        </div>
-
-                        <div>
-                            <span>Level</span>
-                            <strong>25</strong>
-                        </div>
-
-                    </div>
-
-
-                    <div class="card-bottom">
-
-                        <div>
-                            <span class="price-label">
-                                Price
-                            </span>
-
-                            <strong>
-                                200 MOCK-GOLD
-                            </strong>
-                        </div>
-
-                        <a href="item.html" class="details-btn">
-    Details
-</a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- DRAGON ARMOR -->
-            <div class="nft-card">
-
-                <div class="nft-image armor">
-                    🛡️
-                </div>
-
-                <div class="nft-info">
-
-                    <div class="title-row">
-
-                        <h3>Dragon Armor</h3>
-
-                        <span class="rarity legendary">
-                            Legendary
-                        </span>
-
-                    </div>
-
-
-                    <div class="stats">
-
-                        <div>
-                            <span>Damage</span>
-                            <strong>70</strong>
-                        </div>
-
-                        <div>
-                            <span>Defense</span>
-                            <strong>120</strong>
-                        </div>
-
-                        <div>
-                            <span>Level</span>
-                            <strong>40</strong>
-                        </div>
-
-                    </div>
-
-
-                    <div class="card-bottom">
-
-                        <div>
-                            <span class="price-label">
-                                Price
-                            </span>
-
-                            <strong>
-                                450 MOCK-GOLD
-                            </strong>
-                        </div>
-
-                        <a href="item.html" class="details-btn">
-    Details
-</a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- CYBER LAND -->
-            <div class="nft-card">
-
-                <div class="nft-image land">
-                    🏝️
-                </div>
-
-                <div class="nft-info">
-
-                    <div class="title-row">
-
-                        <h3>Cyber Land</h3>
-
-                        <span class="rarity legendary">
-                            Legendary
-                        </span>
-
-                    </div>
-
-
-                    <div class="stats">
-
-                        <div>
-                            <span>Size</span>
-                            <strong>10x10</strong>
-                        </div>
-
-                        <div>
-                            <span>Level</span>
-                            <strong>30</strong>
-                        </div>
-
-                        <div>
-                            <span>Type</span>
-                            <strong>Rare</strong>
-                        </div>
-
-                    </div>
-
-
-                    <div class="card-bottom">
-
-                        <div>
-                            <span class="price-label">
-                                Price
-                            </span>
-
-                            <strong>
-                                800 MOCK-GOLD
-                            </strong>
-                        </div>
-
-                       <a href="item.html" class="details-btn">
-    Details
-</a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- SHADOW HELMET -->
-            <div class="nft-card">
-
-                <div class="nft-image helmet">
-                    🪖
-                </div>
-
-                <div class="nft-info">
-
-                    <div class="title-row">
-
-                        <h3>Shadow Helmet</h3>
-
-                        <span class="rarity rare">
-                            Rare
-                        </span>
-
-                    </div>
-
-
-                    <div class="stats">
-
-                        <div>
-                            <span>Defense</span>
-                            <strong>65</strong>
-                        </div>
-
-                        <div>
-                            <span>Level</span>
-                            <strong>18</strong>
-                        </div>
-
-                        <div>
-                            <span>Type</span>
-                            <strong>Rare</strong>
-                        </div>
-
-                    </div>
-
-
-                    <div class="card-bottom">
-
-                        <div>
-                            <span class="price-label">
-                                Price
-                            </span>
-
-                            <strong>
-                                120 MOCK-GOLD
-                            </strong>
-                        </div>
- <a href="item.html" class="details-btn">
-    Details
-</a>
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </main>
-
-
-    <!-- WALLET MODAL -->
-    <div class="modal" id="walletModal">
-
-        <div class="modal-content">
-
-            <button
-                class="close-btn"
-                id="closeModal">
-                ×
-            </button>
-
-            <h2>
-                Connect Wallet
-            </h2>
-
-            <p>
-                Connect your wallet to buy and sell
-                game assets.
-            </p>
-
-
-            <button class="wallet-option">
-                🦊 MetaMask
-            </button>
-
-            <button class="wallet-option">
-                🔗 WalletConnect
-            </button>
-
-        </div>
-
     </div>
 
+    <div id="footer"></div>
 
-    <script src="script.js"></script>
+    <div class="modal" id="walletModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Connect Your Wallet</h2>
+                <button class="close-btn" onclick="closeWalletModal()">×</button>
+            </div>
+            <p class="modal-subtitle">Choose a wallet to continue</p>
+            <div class="wallet-options">
+                <div class="wallet-option" onclick="connectWallet('MetaMask')">
+                    <span class="wallet-icon">🦊</span>
+                    <div><h4>MetaMask</h4><p>Browser extension</p></div>
+                </div>
+                <div class="wallet-option" onclick="connectWallet('WalletConnect')">
+                    <span class="wallet-icon">🔗</span>
+                    <div><h4>WalletConnect</h4><p>Mobile wallet</p></div>
+                </div>
+                <div class="wallet-option" onclick="connectWallet('Coinbase')">
+                    <span class="wallet-icon">🔵</span>
+                    <div><h4>Coinbase Wallet</h4><p>Connect Coinbase</p></div>
+                </div>
+                <div class="wallet-option" onclick="connectWallet('Rainbow')">
+                    <span class="wallet-icon">🌈</span>
+                    <div><h4>Rainbow</h4><p>Connect Rainbow</p></div>
+                </div>
+            </div>
+        </div>
+    </div>
 
+    <script src="js/script.js"></script>
 </body>
 </html>
