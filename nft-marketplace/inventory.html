@@ -1,1 +1,187 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><title>GameVault</title><meta http-equiv="refresh" content="0;url=index.html#inventory"><a href="index.html#inventory">Open GameVault</a></html>
+<!doctype html>
+<html lang="en">
+
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0c0c21">
+    <title>My Inventory · GameVault</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="js/wallet.js" defer></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/cards.js" defer></script>
+    <script src="js/inventory.js" defer></script>
+  </head>
+
+  <body>
+    <header>
+      <div class="bar">
+        <a class="brand" href="index.html">
+          <svg viewBox="0 0 40 30" width="37" height="30" aria-hidden="true">
+            <path fill="#a869ff"
+              d="M10 4q3-2 7 0h6q5-2 8 1 4 4 7 16 1 7-4 7-3 0-9-7H15q-5 7-9 7-5 0-4-7Q5 7 10 4Z" />
+            <path stroke="#211036" stroke-width="3" d="M12 9v9m-4-4h8" />
+            <g fill="#211036">
+              <circle cx="28" cy="10" r="2" />
+              <circle cx="32" cy="15" r="2" />
+            </g>
+          </svg>
+          GameVault
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="marketplace.html">Marketplace</a>
+          <a href="inventory.html" class="active" aria-current="page">My Inventory</a>
+          <a href="studio.html">Game Studios</a>
+          <a href="activity.html">Activity</a>
+        </nav>
+        <button id="wallet" class="primary">Connect Wallet</button>
+      </div>
+    </header>
+    <main>
+      <div class="pagehead">
+        <div>
+          <h1>My Inventory</h1>
+        </div>
+      </div>
+      <div class="tabs">
+        <button data-tab="Owned" class="selected">Owned (<span>3</span>)</button>
+        <button data-tab="On Sale">On Sale (<span>0</span>)</button>
+        <button data-tab="Purchased">Purchased (<span>0</span>)</button>
+      </div>
+      <div class="inventory">
+        <section>
+          <div class="grid" id="cards">
+            <article class="card" data-id="101">
+              <button class="pic" data-select aria-label="Select Epic Sword">
+                <img src="assets/sword.webp" alt="Epic Sword">
+                <span class="badge epic">Epic</span>
+              </button>
+              <div class="cardbody">
+                <h3>
+                  <a data-detail href="item-details.html?id=101">Epic Sword</a>
+                </h3>
+                <small class="status">Owned</small>
+                <div class="row">
+                  <strong class="price"></strong>
+                  <a class="btn primary" data-sell href="sell.html?id=101">List for Sale</a>
+                  <button data-unlist hidden>Unlist</button>
+                </div>
+              </div>
+            </article>
+            <article class="card" data-id="102">
+              <button class="pic" data-select aria-label="Select Dragon Shield">
+                <img src="assets/shield.webp" alt="Dragon Shield">
+                <span class="badge legendary">Legendary</span>
+              </button>
+              <div class="cardbody">
+                <h3>
+                  <a data-detail href="item-details.html?id=102">Dragon Shield</a>
+                </h3>
+                <small class="status">Owned</small>
+                <div class="row">
+                  <strong class="price"></strong>
+                  <a class="btn primary" data-sell href="sell.html?id=102">List for Sale</a>
+                  <button data-unlist hidden>Unlist</button>
+                </div>
+              </div>
+            </article>
+            <article class="card" data-id="103">
+              <button class="pic" data-select aria-label="Select Phoenix Helm">
+                <img src="assets/helm.webp" alt="Phoenix Helm">
+                <span class="badge epic">Epic</span>
+              </button>
+              <div class="cardbody">
+                <h3>
+                  <a data-detail href="item-details.html?id=103">Phoenix Helm</a>
+                </h3>
+                <small class="status">Owned</small>
+                <div class="row">
+                  <strong class="price"></strong>
+                  <a class="btn primary" data-sell href="sell.html?id=103">List for Sale</a>
+                  <button data-unlist hidden>Unlist</button>
+                </div>
+              </div>
+            </article>
+          </div>
+          <template id="extra-card">
+            <article class="card" data-id="101">
+              <button class="pic" data-select aria-label="Select Epic Sword">
+                <img src="assets/sword.webp" alt="Epic Sword">
+                <span class="badge epic">Epic</span>
+              </button>
+              <div class="cardbody">
+                <h3>
+                  <a data-detail href="item-details.html?id=101">Epic Sword</a>
+                </h3>
+                <small class="status">Owned</small>
+                <div class="row">
+                  <strong class="price"></strong>
+                  <a class="btn primary" data-sell href="sell.html?id=101">List for Sale</a>
+                  <button data-unlist hidden>Unlist</button>
+                </div>
+              </div>
+            </article>
+          </template>
+          <p id="empty" class="empty" hidden>No items in this section.</p>
+        </section>
+        <aside id="preview" class="panel">
+          <h3>Item Details</h3>
+          <div class="preview">
+            <img src="assets/sword.webp" alt="Epic Sword">
+          </div>
+          <h3 class="name">Epic Sword</h3>
+          <span class="badge epic">Epic</span>
+          <div class="attrs">
+            <div class="attr">
+              <small>Damage</small>
+              <span data-attr="damage">75</span>
+            </div>
+            <div class="attr">
+              <small>Defense</small>
+              <span data-attr="defense">20</span>
+            </div>
+            <div class="attr">
+              <small>Level</small>
+              <span data-attr="level">10</span>
+            </div>
+            <div class="attr">
+              <small>Rarity</small>
+              <span data-attr="rarity">Epic</span>
+            </div>
+            <div class="attr">
+              <small>Token ID</small>
+              <span data-attr="id">101</span>
+            </div>
+            <div class="attr">
+              <small>ERC-1155 supply</small>
+              <span data-attr="supply">10</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+    <footer>
+      <a class="brand" href="index.html">GameVault</a>
+      <span>Play. Trade. Own.</span>
+      <a href="marketplace.html">Marketplace</a>
+      <a href="studio.html">Game Studios</a>
+      <small>© GameVault</small>
+    </footer>
+    <dialog id="wallet-dialog">
+      <h2>Connect Your Wallet</h2>
+      <p class="muted">Choose a simulated wallet to continue.</p>
+      <div class="walletgrid">
+        <button data-provider="MetaMask">MetaMask</button>
+        <button data-provider="WalletConnect">WalletConnect</button>
+        <button data-provider="Coinbase Wallet">Coinbase Wallet</button>
+        <button data-provider="Rainbow">Rainbow</button>
+      </div>
+      <button id="disconnect" hidden>Disconnect</button>
+      <form method="dialog">
+        <button>Cancel</button>
+      </form>
+    </dialog>
+  </body>
+
+</html>

@@ -1,5 +1,99 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0c0c21"><title>GameVault</title><link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head><body>
-<header><div class="bar"><a class="brand" href="#home"><svg viewBox="0 0 40 30" width="37" height="30" aria-hidden="true"><path fill="#a869ff" d="M10 4q3-2 7 0h6q5-2 8 1 4 4 7 16 1 7-4 7-3 0-9-7H15q-5 7-9 7-5 0-4-7Q5 7 10 4Z"/><path stroke="#211036" stroke-width="3" d="M12 9v9m-4-4h8"/><g fill="#211036"><circle cx="28" cy="10" r="2"/><circle cx="32" cy="15" r="2"/></g></svg>GameVault</a><nav id="nav"></nav><button id="wallet" class="primary">Connect Wallet</button></div></header>
-<main id="app"></main><footer><a class="brand" href="#home">GameVault</a><span>Play. Trade. Own.</span><a href="#market">Marketplace</a><a href="#studio">Game Studios</a><small>© GameVault</small></footer>
-<dialog id="dialog"></dialog><div id="notice" role="status"></div></body></html>
+<html lang="en">
+
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0c0c21">
+    <title>Home · GameVault</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="js/wallet.js" defer></script>
+  </head>
+
+  <body>
+    <header>
+      <div class="bar">
+        <a class="brand" href="index.html">
+          <svg viewBox="0 0 40 30" width="37" height="30" aria-hidden="true">
+            <path fill="#a869ff"
+              d="M10 4q3-2 7 0h6q5-2 8 1 4 4 7 16 1 7-4 7-3 0-9-7H15q-5 7-9 7-5 0-4-7Q5 7 10 4Z" />
+            <path stroke="#211036" stroke-width="3" d="M12 9v9m-4-4h8" />
+            <g fill="#211036">
+              <circle cx="28" cy="10" r="2" />
+              <circle cx="32" cy="15" r="2" />
+            </g>
+          </svg>
+          GameVault
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="index.html" class="active" aria-current="page">Home</a>
+          <a href="marketplace.html">Marketplace</a>
+          <a href="inventory.html">My Inventory</a>
+          <a href="studio.html">Game Studios</a>
+          <a href="activity.html">Activity</a>
+        </nav>
+        <button id="wallet" class="primary">Connect Wallet</button>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <h1>Trade Your
+          <br>Game <span>Assets</span>
+        </h1>
+        <p>Buy, sell and collect in-game assets as NFTs in a decentralized marketplace.</p>
+        <div class="actions">
+          <a class="btn primary" href="marketplace.html">Explore Marketplace →</a>
+          <a class="btn quiet" href="#collections">View Collections</a>
+        </div>
+      </section>
+      <section id="collections">
+        <div class="sectionhead">
+          <h2>Trending Collections</h2>
+          <a href="collections.html">View All →</a>
+        </div>
+        <div class="collections">
+          <a class="collection cover-weapons" href="marketplace.html?category=Weapons">
+            <div>
+              <h3>Legendary Weapons ✧</h3>
+              <small>Floor Price: 0.45 ETH</small>
+            </div>
+          </a>
+          <a class="collection cover-armor" href="marketplace.html?category=Armor">
+            <div>
+              <h3>Epic Armor ✧</h3>
+              <small>Floor Price: 0.32 ETH</small>
+            </div>
+          </a>
+          <a class="collection cover-land" href="marketplace.html?category=Land">
+            <div>
+              <h3>Mystic Lands ✧</h3>
+              <small>Floor Price: 0.28 ETH</small>
+            </div>
+          </a>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <a class="brand" href="index.html">GameVault</a>
+      <span>Play. Trade. Own.</span>
+      <a href="marketplace.html">Marketplace</a>
+      <a href="studio.html">Game Studios</a>
+      <small>© GameVault</small>
+    </footer>
+    <dialog id="wallet-dialog">
+      <h2>Connect Your Wallet</h2>
+      <p class="muted">Choose a simulated wallet to continue.</p>
+      <div class="walletgrid">
+        <button data-provider="MetaMask">MetaMask</button>
+        <button data-provider="WalletConnect">WalletConnect</button>
+        <button data-provider="Coinbase Wallet">Coinbase Wallet</button>
+        <button data-provider="Rainbow">Rainbow</button>
+      </div>
+      <button id="disconnect" hidden>Disconnect</button>
+      <form method="dialog">
+        <button>Cancel</button>
+      </form>
+    </dialog>
+  </body>
+
+</html>

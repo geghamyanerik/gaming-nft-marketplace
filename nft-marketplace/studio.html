@@ -1,1 +1,130 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><title>GameVault</title><meta http-equiv="refresh" content="0;url=index.html#studio"><a href="index.html#studio">Open GameVault</a></html>
+<!doctype html>
+<html lang="en">
+
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0c0c21">
+    <title>Game Studios · GameVault</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="js/wallet.js" defer></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/studio.js" defer></script>
+  </head>
+
+  <body>
+    <header>
+      <div class="bar">
+        <a class="brand" href="index.html">
+          <svg viewBox="0 0 40 30" width="37" height="30" aria-hidden="true">
+            <path fill="#a869ff"
+              d="M10 4q3-2 7 0h6q5-2 8 1 4 4 7 16 1 7-4 7-3 0-9-7H15q-5 7-9 7-5 0-4-7Q5 7 10 4Z" />
+            <path stroke="#211036" stroke-width="3" d="M12 9v9m-4-4h8" />
+            <g fill="#211036">
+              <circle cx="28" cy="10" r="2" />
+              <circle cx="32" cy="15" r="2" />
+            </g>
+          </svg>
+          GameVault
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="marketplace.html">Marketplace</a>
+          <a href="inventory.html">My Inventory</a>
+          <a href="studio.html" class="active" aria-current="page">Game Studios</a>
+          <a href="activity.html">Activity</a>
+        </nav>
+        <button id="wallet" class="primary">Connect Wallet</button>
+      </div>
+    </header>
+    <main>
+      <div class="pagehead">
+        <div>
+          <h1>Game Studio Dashboard</h1>
+          <p>Manage your game assets and collections</p>
+        </div>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <small>Total Collections</small>
+          <b id="collection-count">3</b>
+        </div>
+        <div class="stat">
+          <small>Total Items</small>
+          <b id="item-count">10</b>
+        </div>
+        <div class="stat">
+          <small>Active Listings</small>
+          <b id="listing-count">7</b>
+        </div>
+      </div>
+      <div class="studio">
+        <form class="panel" id="mint">
+          <h2>Mint New Asset</h2>
+          <label class="field">Asset name
+            <input name="name" required maxlength="60" placeholder="Enter asset name">
+          </label>
+          <label class="field">Description
+            <textarea name="description" maxlength="400"></textarea>
+          </label>
+          <label class="field">Artwork (optional, up to 350 KB)
+            <input type="file" name="art" accept="image/png,image/jpeg,image/webp">
+          </label>
+          <label class="field">Category<select name="category" id="category">
+              <option>Weapons</option>
+              <option>Armor</option>
+              <option>Land</option>
+              <option>Characters</option>
+            </select>
+          </label>
+          <label class="field">Rarity<select name="rarity" id="rarity">
+              <option>Common</option>
+              <option>Rare</option>
+              <option>Epic</option>
+              <option>Legendary</option>
+            </select>
+          </label>
+          <label class="field">ERC-1155 edition size
+            <input name="supply" type="number" min="1" max="10000" value="1" required>
+          </label>
+          <button class="primary full">Mint Asset</button>
+        </form>
+        <div class="panel">
+          <h2>Your Collections</h2>
+          <a class="mini" href="marketplace.html?category=Weapons">
+            <img class="thumb" src="assets/weapons.webp" alt="">Legendary Weapons<span class="push">
+              →</span>
+          </a>
+          <a class="mini" href="marketplace.html?category=Armor">
+            <img class="thumb" src="assets/armor.webp" alt="">Epic Armor<span class="push">→</span>
+          </a>
+          <a class="mini" href="marketplace.html?category=Land">
+            <img class="thumb" src="assets/land.webp" alt="">Mystic Lands<span class="push">→</span>
+          </a>
+        </div>
+      </div>
+    </main>
+    <footer>
+      <a class="brand" href="index.html">GameVault</a>
+      <span>Play. Trade. Own.</span>
+      <a href="marketplace.html">Marketplace</a>
+      <a href="studio.html">Game Studios</a>
+      <small>© GameVault</small>
+    </footer>
+    <dialog id="wallet-dialog">
+      <h2>Connect Your Wallet</h2>
+      <p class="muted">Choose a simulated wallet to continue.</p>
+      <div class="walletgrid">
+        <button data-provider="MetaMask">MetaMask</button>
+        <button data-provider="WalletConnect">WalletConnect</button>
+        <button data-provider="Coinbase Wallet">Coinbase Wallet</button>
+        <button data-provider="Rainbow">Rainbow</button>
+      </div>
+      <button id="disconnect" hidden>Disconnect</button>
+      <form method="dialog">
+        <button>Cancel</button>
+      </form>
+    </dialog>
+  </body>
+
+</html>

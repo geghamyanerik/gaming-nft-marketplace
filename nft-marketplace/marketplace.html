@@ -1,1 +1,276 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><title>GameVault</title><meta http-equiv="refresh" content="0;url=index.html#market"><a href="index.html#market">Open GameVault</a></html>
+<!doctype html>
+<html lang="en">
+
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0c0c21">
+    <title>Marketplace · GameVault</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="js/wallet.js" defer></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/cards.js" defer></script>
+    <script src="js/marketplace.js" defer></script>
+  </head>
+
+  <body>
+    <header>
+      <div class="bar">
+        <a class="brand" href="index.html">
+          <svg viewBox="0 0 40 30" width="37" height="30" aria-hidden="true">
+            <path fill="#a869ff"
+              d="M10 4q3-2 7 0h6q5-2 8 1 4 4 7 16 1 7-4 7-3 0-9-7H15q-5 7-9 7-5 0-4-7Q5 7 10 4Z" />
+            <path stroke="#211036" stroke-width="3" d="M12 9v9m-4-4h8" />
+            <g fill="#211036">
+              <circle cx="28" cy="10" r="2" />
+              <circle cx="32" cy="15" r="2" />
+            </g>
+          </svg>
+          GameVault
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="marketplace.html" class="active" aria-current="page">Marketplace</a>
+          <a href="inventory.html">My Inventory</a>
+          <a href="studio.html">Game Studios</a>
+          <a href="activity.html">Activity</a>
+        </nav>
+        <button id="wallet" class="primary">Connect Wallet</button>
+      </div>
+    </header>
+    <main>
+      <div class="pagehead">
+        <div>
+          <h1>Marketplace</h1>
+          <p>Discover unique game assets</p>
+        </div>
+      </div>
+      <div class="market">
+        <aside class="side">
+          <fieldset class="filter-options" id="category">
+            <legend>Categories</legend>
+            <label>
+              <input type="radio" name="category" value="All" checked>
+              <span>All</span>
+            </label>
+            <label>
+              <input type="radio" name="category" value="Weapons">
+              <span>Weapons</span>
+            </label>
+            <label>
+              <input type="radio" name="category" value="Armor">
+              <span>Armor</span>
+            </label>
+            <label>
+              <input type="radio" name="category" value="Land">
+              <span>Land</span>
+            </label>
+            <label>
+              <input type="radio" name="category" value="Characters">
+              <span>Characters</span>
+            </label>
+          </fieldset>
+          <fieldset class="filter-options" id="rarity">
+            <legend>Rarity</legend>
+            <label>
+              <input type="radio" name="rarity" value="All" checked>
+              <span>All</span>
+            </label>
+            <label>
+              <input type="radio" name="rarity" value="Common">
+              <span><i class="dot dot-common" aria-hidden="true"></i>Common</span>
+            </label>
+            <label>
+              <input type="radio" name="rarity" value="Rare">
+              <span><i class="dot dot-rare" aria-hidden="true"></i>Rare</span>
+            </label>
+            <label>
+              <input type="radio" name="rarity" value="Epic">
+              <span><i class="dot dot-epic" aria-hidden="true"></i>Epic</span>
+            </label>
+            <label>
+              <input type="radio" name="rarity" value="Legendary">
+              <span><i class="dot dot-legendary" aria-hidden="true"></i>Legendary</span>
+            </label>
+          </fieldset>
+          <label class="field">Currency<select name="currency" id="currency">
+              <option>All</option>
+              <option>ETH</option>
+              <option>MOCK-GOLD</option>
+            </select>
+          </label>
+          <label class="field">Maximum price <output id="limit-label">Any</output>
+            <input id="limit" type="range" min="0" max="100" value="100">
+          </label>
+        </aside>
+        <section>
+          <div class="toolbar">
+            <input id="search" type="search" aria-label="Search items" placeholder="Search items…">
+            <label class="field">Sort by<select name="sort" id="sort">
+                <option>Featured</option>
+                <option>Lowest Price</option>
+                <option>Highest Price</option>
+                <option>Name</option>
+              </select>
+            </label>
+          </div>
+          <div class="grid" id="cards">
+            <article class="card" data-id="1">
+              <a class="pic" data-detail href="item-details.html?id=1">
+                <img src="assets/sword.webp" alt="Shadow Blade">
+                <span class="badge epic">Epic</span>
+              </a>
+              <div class="cardbody">
+                <h3>
+                  <a data-detail href="item-details.html?id=1">Shadow Blade</a>
+                </h3>
+                <small class="status">Epic</small>
+                <div class="row">
+                  <strong class="price">0.35 ETH</strong>
+                  <a class="btn primary" data-buy href="item-details.html?id=1#trade">Buy Now</a>
+                </div>
+              </div>
+            </article>
+            <article class="card" data-id="2">
+              <a class="pic" data-detail href="item-details.html?id=2">
+                <img src="assets/shield.webp" alt="Dragon Shield">
+                <span class="badge legendary">Legendary</span>
+              </a>
+              <div class="cardbody">
+                <h3>
+                  <a data-detail href="item-details.html?id=2">Dragon Shield</a>
+                </h3>
+                <small class="status">Legendary</small>
+                <div class="row">
+                  <strong class="price">1.2 ETH</strong>
+                  <a class="btn primary" data-buy href="item-details.html?id=2#trade">Buy Now</a>
+                </div>
+              </div>
+            </article>
+            <article class="card" data-id="3">
+              <a class="pic" data-detail href="item-details.html?id=3">
+                <img src="assets/helm.webp" alt="Phoenix Helm">
+                <span class="badge epic">Epic</span>
+              </a>
+              <div class="cardbody">
+                <h3>
+                  <a data-detail href="item-details.html?id=3">Phoenix Helm</a>
+                </h3>
+                <small class="status">Epic</small>
+                <div class="row">
+                  <strong class="price">0.7 ETH</strong>
+                  <a class="btn primary" data-buy href="item-details.html?id=3#trade">Buy Now</a>
+                </div>
+              </div>
+            </article>
+            <article class="card" data-id="4">
+              <a class="pic" data-detail href="item-details.html?id=4">
+                <img src="assets/bow.webp" alt="Crystal Bow">
+                <span class="badge rare">Rare</span>
+              </a>
+              <div class="cardbody">
+                <h3>
+                  <a data-detail href="item-details.html?id=4">Crystal Bow</a>
+                </h3>
+                <small class="status">Rare</small>
+                <div class="row">
+                  <strong class="price">0.5 ETH</strong>
+                  <a class="btn primary" data-buy href="item-details.html?id=4#trade">Buy Now</a>
+                </div>
+              </div>
+            </article>
+            <article class="card" data-id="5">
+              <a class="pic" data-detail href="item-details.html?id=5">
+                <img src="assets/plate.webp" alt="Warrior Armor">
+                <span class="badge rare">Rare</span>
+              </a>
+              <div class="cardbody">
+                <h3>
+                  <a data-detail href="item-details.html?id=5">Warrior Armor</a>
+                </h3>
+                <small class="status">Rare</small>
+                <div class="row">
+                  <strong class="price">0.6 ETH</strong>
+                  <a class="btn primary" data-buy href="item-details.html?id=5#trade">Buy Now</a>
+                </div>
+              </div>
+            </article>
+            <article class="card" data-id="6">
+              <a class="pic" data-detail href="item-details.html?id=6">
+                <img src="assets/axe.webp" alt="Golden Axe">
+                <span class="badge legendary">Legendary</span>
+              </a>
+              <div class="cardbody">
+                <h3>
+                  <a data-detail href="item-details.html?id=6">Golden Axe</a>
+                </h3>
+                <small class="status">Legendary</small>
+                <div class="row">
+                  <strong class="price">1.5 ETH</strong>
+                  <a class="btn primary" data-buy href="item-details.html?id=6#trade">Buy Now</a>
+                </div>
+              </div>
+            </article>
+            <article class="card" data-id="7">
+              <a class="pic" data-detail href="item-details.html?id=7">
+                <img src="assets/land.webp" alt="Skyhold Isles">
+                <span class="badge rare">Rare</span>
+              </a>
+              <div class="cardbody">
+                <h3>
+                  <a data-detail href="item-details.html?id=7">Skyhold Isles</a>
+                </h3>
+                <small class="status">Rare</small>
+                <div class="row">
+                  <strong class="price">0.28 ETH</strong>
+                  <a class="btn primary" data-buy href="item-details.html?id=7#trade">Place Bid</a>
+                </div>
+              </div>
+            </article>
+          </div>
+          <template id="extra-card">
+            <article class="card" data-id="1">
+              <a class="pic" data-detail href="item-details.html?id=1">
+                <img src="assets/sword.webp" alt="Shadow Blade">
+                <span class="badge epic">Epic</span>
+              </a>
+              <div class="cardbody">
+                <h3>
+                  <a data-detail href="item-details.html?id=1">Shadow Blade</a>
+                </h3>
+                <small class="status">Epic</small>
+                <div class="row">
+                  <strong class="price">0.35 ETH</strong>
+                  <a class="btn primary" data-buy href="item-details.html?id=1#trade">Buy Now</a>
+                </div>
+              </div>
+            </article>
+          </template>
+          <p class="empty" id="empty" hidden>No matching items.</p>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <a class="brand" href="index.html">GameVault</a>
+      <span>Play. Trade. Own.</span>
+      <a href="marketplace.html">Marketplace</a>
+      <a href="studio.html">Game Studios</a>
+      <small>© GameVault</small>
+    </footer>
+    <dialog id="wallet-dialog">
+      <h2>Connect Your Wallet</h2>
+      <p class="muted">Choose a simulated wallet to continue.</p>
+      <div class="walletgrid">
+        <button data-provider="MetaMask">MetaMask</button>
+        <button data-provider="WalletConnect">WalletConnect</button>
+        <button data-provider="Coinbase Wallet">Coinbase Wallet</button>
+        <button data-provider="Rainbow">Rainbow</button>
+      </div>
+      <button id="disconnect" hidden>Disconnect</button>
+      <form method="dialog">
+        <button>Cancel</button>
+      </form>
+    </dialog>
+  </body>
+
+</html>

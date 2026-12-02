@@ -1,1 +1,130 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><title>GameVault</title><meta http-equiv="refresh" content="0;url=index.html#item/1"><a href="index.html#item/1">Open GameVault</a></html>
+<!doctype html>
+<html lang="en">
+
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0c0c21">
+    <title>Item Details · GameVault</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="js/wallet.js" defer></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/details.js" defer></script>
+  </head>
+
+  <body>
+    <header>
+      <div class="bar">
+        <a class="brand" href="index.html">
+          <svg viewBox="0 0 40 30" width="37" height="30" aria-hidden="true">
+            <path fill="#a869ff"
+              d="M10 4q3-2 7 0h6q5-2 8 1 4 4 7 16 1 7-4 7-3 0-9-7H15q-5 7-9 7-5 0-4-7Q5 7 10 4Z" />
+            <path stroke="#211036" stroke-width="3" d="M12 9v9m-4-4h8" />
+            <g fill="#211036">
+              <circle cx="28" cy="10" r="2" />
+              <circle cx="32" cy="15" r="2" />
+            </g>
+          </svg>
+          GameVault
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="marketplace.html">Marketplace</a>
+          <a href="inventory.html">My Inventory</a>
+          <a href="studio.html">Game Studios</a>
+          <a href="activity.html">Activity</a>
+        </nav>
+        <button id="wallet" class="primary">Connect Wallet</button>
+      </div>
+    </header>
+    <main>
+      <div class="pagehead">
+        <div>
+          <h1>Item Details</h1>
+        </div>
+      </div>
+      <section class="detail">
+        <div class="preview">
+          <img src="assets/sword.webp" alt="Shadow Blade">
+        </div>
+        <div class="panel">
+          <h2 class="name">Shadow Blade</h2>
+          <span class="badge epic">Epic</span>
+          <p>Collection: <span id="collection">Legendary Weapons</span>
+          </p>
+          <p class="muted">Owner: <span id="owner">0x8b23…6e10</span>
+          </p>
+          <h2 id="price">0.35 ETH</h2>
+          <div class="actions">
+            <button id="trade" class="primary">Buy Now</button>
+            <a id="sell-link" class="btn primary" href="sell.html" hidden>List for Sale</a>
+            <button data-unlist hidden>Remove Listing</button>
+          </div>
+          <h3>Attributes</h3>
+          <div class="attrs">
+            <div class="attr">
+              <small>Damage</small>
+              <span data-attr="damage">75</span>
+            </div>
+            <div class="attr">
+              <small>Defense</small>
+              <span data-attr="defense">20</span>
+            </div>
+            <div class="attr">
+              <small>Level</small>
+              <span data-attr="level">10</span>
+            </div>
+            <div class="attr">
+              <small>Rarity</small>
+              <span data-attr="rarity">Epic</span>
+            </div>
+            <div class="attr">
+              <small>Token ID</small>
+              <span data-attr="id">1</span>
+            </div>
+            <div class="attr">
+              <small>ERC-1155 supply</small>
+              <span data-attr="supply">10</span>
+            </div>
+          </div>
+          <p id="description"></p>
+        </div>
+      </section>
+      <dialog id="trade-dialog">
+        <h2 id="trade-title">Confirm Purchase</h2>
+        <p id="trade-info"></p>
+        <form id="trade-form">
+          <label class="field">Your bid
+            <input id="amount" type="number" min="0.0001" step="any">
+          </label>
+          <button class="primary" id="confirm-trade">Buy Now</button>
+        </form>
+        <form method="dialog">
+          <button>Cancel</button>
+        </form>
+      </dialog>
+    </main>
+    <footer>
+      <a class="brand" href="index.html">GameVault</a>
+      <span>Play. Trade. Own.</span>
+      <a href="marketplace.html">Marketplace</a>
+      <a href="studio.html">Game Studios</a>
+      <small>© GameVault</small>
+    </footer>
+    <dialog id="wallet-dialog">
+      <h2>Connect Your Wallet</h2>
+      <p class="muted">Choose a simulated wallet to continue.</p>
+      <div class="walletgrid">
+        <button data-provider="MetaMask">MetaMask</button>
+        <button data-provider="WalletConnect">WalletConnect</button>
+        <button data-provider="Coinbase Wallet">Coinbase Wallet</button>
+        <button data-provider="Rainbow">Rainbow</button>
+      </div>
+      <button id="disconnect" hidden>Disconnect</button>
+      <form method="dialog">
+        <button>Cancel</button>
+      </form>
+    </dialog>
+  </body>
+
+</html>

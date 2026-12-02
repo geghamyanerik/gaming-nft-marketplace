@@ -1,1 +1,125 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><title>GameVault</title><meta http-equiv="refresh" content="0;url=index.html#sell/101"><a href="index.html#sell/101">Open GameVault</a></html>
+<!doctype html>
+<html lang="en">
+
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0c0c21">
+    <title>Sell NFT · GameVault</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="js/wallet.js" defer></script>
+    <script src="js/data.js" defer></script>
+    <script src="js/sell.js" defer></script>
+  </head>
+
+  <body>
+    <header>
+      <div class="bar">
+        <a class="brand" href="index.html">
+          <svg viewBox="0 0 40 30" width="37" height="30" aria-hidden="true">
+            <path fill="#a869ff"
+              d="M10 4q3-2 7 0h6q5-2 8 1 4 4 7 16 1 7-4 7-3 0-9-7H15q-5 7-9 7-5 0-4-7Q5 7 10 4Z" />
+            <path stroke="#211036" stroke-width="3" d="M12 9v9m-4-4h8" />
+            <g fill="#211036">
+              <circle cx="28" cy="10" r="2" />
+              <circle cx="32" cy="15" r="2" />
+            </g>
+          </svg>
+          GameVault
+        </a>
+        <nav aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="marketplace.html">Marketplace</a>
+          <a href="inventory.html">My Inventory</a>
+          <a href="studio.html">Game Studios</a>
+          <a href="activity.html">Activity</a>
+        </nav>
+        <button id="wallet" class="primary">Connect Wallet</button>
+      </div>
+    </header>
+    <main>
+      <div class="pagehead">
+        <div>
+          <h1>Sell NFT</h1>
+        </div>
+      </div>
+      <form id="sell-form" class="sale">
+        <div class="panel">
+          <div class="preview">
+            <img src="assets/sword.webp" alt="Epic Sword">
+          </div>
+          <h2 class="name">Epic Sword</h2>
+          <span class="badge epic">Epic</span>
+        </div>
+        <div class="panel">
+          <label class="field">Listing type<select name="mode" id="mode">
+              <option>Fixed price</option>
+              <option>Auction</option>
+            </select>
+          </label>
+          <label class="field">Selling price / starting bid
+            <input name="price" type="number" min="0.0001" step="any" value="200" required>
+          </label>
+          <label class="field">Currency<select name="currency" id="currency">
+              <option>MOCK-GOLD</option>
+              <option>ETH</option>
+            </select>
+          </label>
+          <label class="field">Listing duration in days<select name="days" id="days">
+              <option>7</option>
+              <option>14</option>
+              <option>30</option>
+            </select>
+          </label>
+          <label class="field">Simulated gas fee (ETH)<select name="gas" id="gas">
+              <option>0.005</option>
+              <option>0.003</option>
+              <option>0.008</option>
+            </select>
+          </label>
+        </div>
+        <aside class="panel">
+          <h3>Listing Summary</h3>
+          <p class="name">Epic Sword</p>
+          <strong id="asking-price">200 MOCK-GOLD</strong>
+          <p id="duration">Fixed price · 7 days</p>
+          <p id="fee">Gas: 0.005 ETH</p>
+          <button class="primary full">List for Sale</button>
+        </aside>
+      </form>
+      <dialog id="approval">
+        <h2>Approve Marketplace to handle your NFT</h2>
+        <p id="approval-summary"></p>
+        <p class="muted">Simulated wallet request</p>
+        <div class="actions">
+          <form method="dialog">
+            <button>Cancel</button>
+          </form>
+          <button class="primary" id="approve">Approve</button>
+        </div>
+      </dialog>
+    </main>
+    <footer>
+      <a class="brand" href="index.html">GameVault</a>
+      <span>Play. Trade. Own.</span>
+      <a href="marketplace.html">Marketplace</a>
+      <a href="studio.html">Game Studios</a>
+      <small>© GameVault</small>
+    </footer>
+    <dialog id="wallet-dialog">
+      <h2>Connect Your Wallet</h2>
+      <p class="muted">Choose a simulated wallet to continue.</p>
+      <div class="walletgrid">
+        <button data-provider="MetaMask">MetaMask</button>
+        <button data-provider="WalletConnect">WalletConnect</button>
+        <button data-provider="Coinbase Wallet">Coinbase Wallet</button>
+        <button data-provider="Rainbow">Rainbow</button>
+      </div>
+      <button id="disconnect" hidden>Disconnect</button>
+      <form method="dialog">
+        <button>Cancel</button>
+      </form>
+    </dialog>
+  </body>
+
+</html>
